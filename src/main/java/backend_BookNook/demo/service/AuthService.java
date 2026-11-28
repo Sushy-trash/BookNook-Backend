@@ -35,17 +35,25 @@ public class AuthService {
 
     public AuthResponse registrar(RegisterRequest request) {
 
-        if (repository.findByCorreo(request.correo()).isPresent()) {
+        String correo = request.correo().trim().toLowerCase();
+
+        if (repository.findByCorreo(correo).isPresent()) {
             throw new ResponseStatusException(
-                HttpStatus.CONFLICT, "El correo ya está registrado"
+                HttpStatus.CONFLICT,
+                "El correo ya está registrado"
             );
         }
 
         Usuario usuario = new Usuario();
 
-        usuario.setNombre(request.nombre());
-        usuario.setCorreo(request.correo());
+        usuario.setNombre(request.nombre().trim());
+        usuario.setApellido(request.apellido().trim());
+        usuario.setCorreo(correo);
+        usuario.setTelefono(request.telefono().trim());
+        usuario.setDireccion(request.direccion().trim());
         usuario.setPassword(encoder.encode(request.password()));
+
+        // El registro público siempre crea clientes.
         usuario.setRol(Rol.CLIENTE);
 
         usuario = repository.save(usuario);
@@ -55,17 +63,20 @@ public class AuthService {
 
     public AuthResponse login(LoginRequest request) {
 
+        String correo = request.correo().trim().toLowerCase();
+
         authenticationManager.authenticate(
             new UsernamePasswordAuthenticationToken(
-                request.correo(),
+                correo,
                 request.password()
             )
         );
 
-        Usuario usuario = repository.findByCorreo(request.correo())
+        Usuario usuario = repository.findByCorreo(correo)
             .orElseThrow(() ->
                 new ResponseStatusException(
-                    HttpStatus.UNAUTHORIZED, "Credenciales incorrectas"
+                    HttpStatus.UNAUTHORIZED,
+                    "Credenciales incorrectas"
                 )
             );
 

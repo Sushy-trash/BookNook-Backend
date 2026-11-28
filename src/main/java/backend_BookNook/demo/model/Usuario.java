@@ -15,7 +15,10 @@ public class Usuario {
     private String id;
 
     private String nombre;
+    private String apellido;
     private String correo;
+    private String telefono;
+    private String direccion;
     private String password;
     private Rol rol;
 }
