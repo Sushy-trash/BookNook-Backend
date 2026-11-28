@@ -1,10 +1,13 @@
+
 package backend_BookNook.demo.dto;
 
-import backend_BookNook.demo.enums.Rol;
-
 public record UsuarioResponse(
-    String id,
-    String nombre,
-    String correo,
-    Rol rol
-) {}
+        String id,
+        String nombre,
+        String apellido,
+        String correo,
+        String telefono,
+        String direccion,
+        String rol
+) {
+}

@@ -1,11 +1,17 @@
+
 package backend_BookNook.demo.controller;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
+
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
-import backend_BookNook.demo.dto.*;
+import backend_BookNook.demo.dto.CambiarRolRequest;
+import backend_BookNook.demo.dto.UsuarioResponse;
 import backend_BookNook.demo.service.UsuarioService;
 
 @RestController
@@ -24,16 +30,18 @@ public class UsuarioController {
         return service.listar();
     }
 
-    @GetMapping("/{id}")
-    public UsuarioResponse buscar(@PathVariable String id) {
-        return service.buscarPorId(id);
-    }
-
     @PutMapping("/{id}/rol")
     public UsuarioResponse cambiarRol(
             @PathVariable String id,
-            @RequestBody CambiarRolRequest request) {
+            @Valid @RequestBody CambiarRolRequest request,
+            @AuthenticationPrincipal Jwt jwt) {
 
-        return service.cambiarRol(id, request.rol());
+        String idAdministrador = jwt.getClaimAsString("id");
+
+        return service.cambiarRol(
+                id,
+                request,
+                idAdministrador
+        );
     }
 }
