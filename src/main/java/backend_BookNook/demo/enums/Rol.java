@@ -1,5 +1,7 @@
 package backend_BookNook.demo.enums;
 
-public class Rol {
-
+public enum Rol {
+    ADMINISTRADOR,
+    VENDEDOR,
+    CLIENTE
 }
