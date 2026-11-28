@@ -2,6 +2,7 @@ package backend_BookNook.demo.controller;
 
 import java.util.List;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import backend_BookNook.demo.model.Categoria;
@@ -28,11 +29,13 @@ public class CategoriaController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public Categoria crear(@RequestBody Categoria categoria) {
         return service.guardar(categoria);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public Categoria actualizar(
             @PathVariable String id,
             @RequestBody Categoria categoria) {
@@ -40,6 +43,7 @@ public class CategoriaController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public void eliminar(@PathVariable String id) {
         service.eliminar(id);
     }

@@ -2,6 +2,7 @@ package backend_BookNook.demo.controller;
 
 import java.util.List;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import backend_BookNook.demo.model.Producto;
@@ -28,11 +29,13 @@ public class ProductoController {
     }
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR','VENDEDOR')")
     public Producto crear(@RequestBody Producto producto) {
         return service.guardar(producto);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR','VENDEDOR')")
     public Producto actualizar(
             @PathVariable String id,
             @RequestBody Producto producto) {
@@ -40,6 +43,7 @@ public class ProductoController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public void eliminar(@PathVariable String id) {
         service.eliminar(id);
     }
